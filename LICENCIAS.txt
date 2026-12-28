@@ -1,0 +1,14 @@
+WALL STREET FRENZY
+
+Copyright notice: © 2026 LumioLab.
+All rights reserved to the extent applicable law permits.
+
+Game developed with AI-assisted programming using HTML5 Canvas, CSS, JavaScript and Web Audio API.
+
+Graphics, visual effects and audio are generated procedurally.
+No external libraries or third-party assets are intended to be included.
+
+All companies, currencies, economic activities and transactions are fictional and intended for entertainment only.
+This game does not involve real-money transactions.
+
+Unauthorized redistribution is prohibited to the extent permitted by applicable law.

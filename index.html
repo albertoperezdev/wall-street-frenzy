@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07101e">
+<title>WALL STREET FRENZY</title>
+<link rel="stylesheet" href="style.css">
+<script src="main.js" defer></script>
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <div class="brand"><div class="brandmark" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div><h1>WALL STREET <b>FRENZY</b></h1><p>GALACTIC ECONOMY <span> / </span> TERMINAL 01</p></div></div>
+    <div class="top-actions"><span class="status"><i></i> SIMULATION</span><button id="helpBtn" class="icon-btn" aria-label="How to play">GUIDE</button><button id="muteBtn" class="icon-btn" aria-label="Toggle sound">SOUND ON</button><button id="pauseBtn" class="icon-btn">PAUSE</button></div>
+  </header>
+  <section id="guide" class="guide" aria-label="Interactive training" hidden>
+    <div class="guide-heading"><span class="guide-signal">◈ FLIGHT SCHOOL</span><span id="guideStepLabel">LESSON 01 / 11</span><button id="guideExit" class="guide-link">EXIT GUIDE</button></div>
+    <div class="guide-track progress"><i id="guideProgress"></i></div>
+    <div class="guide-main"><div class="guide-copy" aria-live="polite"><h2 id="guideTitle"></h2><p id="guideText"></p><strong id="guideStatus"></strong></div><div class="guide-actions"><button id="guideJump" class="primary">SHOW ME</button><button id="guideNext" class="guide-link">SKIP LESSON</button></div></div>
+  </section>
+  <section class="metrics" aria-label="Company metrics">
+    <article><span>AVAILABLE CREDITS</span><strong id="cash">—</strong><small>CR · operating funds</small></article>
+    <article><span>NET PRODUCTION</span><strong id="rate" class="mint">—</strong><small>CR per second</small></article>
+    <article><span>RESERVE VAULT</span><strong id="bankTotal">—</strong><small>CR · protected reserves</small></article>
+    <article><span>ENTERPRISE VALUE</span><strong id="worth">—</strong><small>CR · cash + assets</small></article>
+    <article class="rank-metric"><span>YOUR RANK</span><strong id="rank">—</strong><div class="progress"><i id="rankProgress"></i></div><small id="rankNext">—</small></article>
+  </section>
+  <section class="ticker" aria-label="Economic news"><div class="ticker-label"><i></i> NEWSWIRE</div><div class="ticker-body"><b id="newsTitle">—</b><span id="newsDetail">—</span></div><div class="ticker-next"><span id="newsNext">—</span><div class="progress"><i id="newsProgress"></i></div></div></section>
+  <nav class="tabs" aria-label="Game panels"><button data-tab="market" class="active"><span>01</span> MARKET</button><button data-tab="contracts"><span>02</span> CONTRACTS <em id="contractBadge">3</em></button><button data-tab="bank"><span>03</span> BANK</button><button data-tab="assets"><span>04</span> ASSETS</button><button data-tab="goals"><span>05</span> MISSIONS</button></nav>
+  <main>
+    <section id="market" class="panel active" aria-label="Market">
+      <div id="sectorCards" class="sector-grid"></div>
+      <div class="market-layout">
+        <article class="card chart-card">
+          <div class="card-head"><div><div class="eyebrow">SECTOR PERFORMANCE / LIVE</div><h2 id="chartTitle">—</h2></div><div class="chart-value"><strong id="indexValue">—</strong><small id="indexDelta">—</small></div></div>
+          <div class="chart-tools"><span><i class="chart-dot"></i> PRODUCTION INDEX</span><div class="switch" id="chartModes"><button data-mode="candles" class="active">CANDLES</button><button data-mode="line">LINE</button></div></div>
+          <div class="chart-wrap"><canvas id="chart" role="img" aria-label="Simulated sector performance history"></canvas><div class="chart-watermark">WSF<span> / DATA GRID</span></div></div>
+          <div class="chart-footer"><span><i class="dot mint-dot"></i> EXPANSION</span><span><i class="dot red-dot"></i> CONTRACTION</span><span>INDEX ONLY · NOT A SHARE PRICE</span></div>
+          <div class="sector-info"><div><span>DEMAND</span><strong id="demand">—</strong></div><div><span>YOUR FACILITIES</span><strong id="units">—</strong></div><div><span>CARGO INVENTORY</span><strong id="inventory">—</strong></div><div><span>SECTOR INCOME</span><strong id="sectorRate">—</strong></div></div>
+        </article>
+        <article class="card control-card"><div class="eyebrow">OPERATIONS DESK</div><h2 id="operationTitle">—</h2><p id="sectorDescription" class="muted">—</p><div class="control-line"><span>Expansion quantity</span><div class="switch" id="quantity"><button data-qty="1" class="active">1</button><button data-qty="5">5</button><button data-qty="10">10</button></div></div>
+          <button id="expandBtn" class="action primary"><span>BUILD FACILITY<small id="expandInfo">—</small></span><b id="expandCost">—</b></button>
+          <button id="upgradeBtn" class="action secondary"><span>UPGRADE EFFICIENCY<small id="upgradeInfo">—</small></span><b id="upgradeCost">—</b></button>
+          <button id="recycleBtn" class="action subtle"><span>DECOMMISSION ONE<small>Recover 50% of construction cost</small></span><b id="recycleValue">—</b></button>
+          <div class="divider"></div><button id="dispatchBtn" class="action dispatch"><span>DISPATCH SERVICE<small>Earn credits and generate cargo</small></span><b id="dispatchValue">—</b></button><div class="dispatch-track progress"><i id="dispatchProgress"></i></div><p class="hint" id="operationHint">Build facilities for automatic production. Dispatch services for a boost.</p>
+        </article>
+      </div>
+      <div class="bottom-grid"><article class="card network-card"><div class="card-head"><div><div class="eyebrow">GALACTIC NETWORK</div><h2>Trade routes</h2></div><span class="tiny-tag">LIVE MAP</span></div><canvas id="network" role="img" aria-label="Animated map of the four production sectors"></canvas></article><article class="card objective-card"><div class="eyebrow">MISSION CONTROL</div><h2 id="focusTitle">—</h2><p id="focusDesc" class="muted">—</p><div class="progress"><i id="focusProgress"></i></div><div class="split"><span id="focusCount">—</span><b id="focusReward">—</b></div><button id="focusBtn" class="small-btn">VIEW MISSIONS</button><div class="divider"></div><div class="eyebrow">NEXT CYCLE FORECAST</div><p id="forecast" class="forecast">—</p></article></div>
+    </section>
+    <section id="contracts" class="panel" aria-label="Contracts"><div class="section-heading"><div><div class="eyebrow">LOGISTICS / PUBLIC ORDERS</div><h2>Galactic contracts</h2><p>Fulfill orders with cargo from your facilities. Rewards are known before delivery.</p></div><span class="tiny-tag">NO EXPIRY · PLAN AT YOUR PACE</span></div><div id="cargoOverview" class="sector-grid"></div><div id="contractCards" class="content-grid"></div></section>
+    <section id="bank" class="panel" aria-label="Bank"><div class="section-heading"><div><div class="eyebrow">TREASURY / CAPITAL RESERVES</div><h2>Orbital reserve vault</h2><p>Manage operating funds, savings and fixed-duration infrastructure projects.</p></div><span class="tiny-tag">FICTIONAL CREDITS ONLY</span></div><div class="content-grid bank-grid"><article class="card bank-card"><div class="eyebrow">SAVINGS ACCOUNT</div><h2 id="bankTier">—</h2><strong class="big-number" id="bankBalance">—</strong><p id="bankInterest" class="muted">—</p><div class="progress"><i id="interestProgress"></i></div><div class="divider"></div><label for="bankAmount">Amount (CR)</label><input id="bankAmount" type="number" min="1" step="1" inputmode="numeric" value="250"><div class="switch amounts"><button data-bank-fill="100">100</button><button data-bank-fill="500">500</button><button data-bank-fill="1000">1K</button></div><div class="two-buttons"><button id="depositBtn" class="primary">DEPOSIT</button><button id="withdrawBtn" class="secondary">WITHDRAW</button></div><p class="hint">Transfers do not create or remove credits. Savings are separate from operating funds.</p></article><article class="card"><div class="eyebrow">RESERVE MEMBERSHIP</div><h2>Vault upgrades</h2><div id="bankTiers" class="stack-list"></div></article><article class="card"><div class="eyebrow">INFRASTRUCTURE FINANCE</div><h2>60-second projects</h2><p class="muted">Fund a public infrastructure project with reserve credits. Receive the principal plus a fixed 5% game bonus at completion.</p><div id="bondCards" class="stack-list"></div><div class="divider"></div><div id="activeBonds" class="stack-list"></div></article></div></section>
+    <section id="assets" class="panel" aria-label="Assets"><div class="section-heading"><div><div class="eyebrow">HANGAR / PERMANENT INFRASTRUCTURE</div><h2>Build your legacy</h2><p>Unlock unique facilities and vehicles with permanent operational benefits.</p></div><span class="tiny-tag" id="assetCount">—</span></div><div id="assetCards" class="content-grid assets-grid"></div></section>
+    <section id="goals" class="panel" aria-label="Missions"><div class="section-heading"><div><div class="eyebrow">CAREER / PROGRESSION</div><h2>Mission control</h2><p>Complete milestones to earn fixed rewards and unlock career ranks.</p></div><span id="goalCount" class="tiny-tag">—</span></div><div id="goalCards" class="content-grid goals-grid"></div><article class="card log-card"><div class="eyebrow">TERMINAL HISTORY</div><h2>Activity log</h2><div id="logList" class="stack-list"></div></article><button class="small-btn reset-btn" id="resetBtn">RESET SAVE</button></section>
+  </main>
+  <footer><span>LUMIOLAB / GAME 004</span><span id="saveStatus">LOCAL SAVE</span><span>SIMULATED ECONOMY · NO REAL MONEY · NO EXTERNAL DATA</span></footer>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="overlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="overlayTitle"><div class="modal"><div class="modal-art" aria-hidden="true"><div class="orbit-ring"></div><div class="orbit-ring ring2"></div><div class="modal-planet"></div><div class="modal-grid"></div><span>WSF / 004</span></div><div class="eyebrow" id="overlayKicker">LUMIOLAB PRESENTS</div><h2 id="overlayTitle">WALL STREET<br><b>FRENZY</b></h2><p id="overlayText">Build an interstellar corporation. Produce cargo, fulfill contracts and grow your reserve vault. Every credit and company is fictional.</p><div id="overlaySteps" class="tutorial-steps"><div><b>01</b><span><strong>Produce resources</strong><small>Dispatch services to earn credits and cargo.</small></span></div><div><b>02</b><span><strong>Build facilities</strong><small>Earn credits and cargo automatically.</small></span></div><div><b>03</b><span><strong>Grow your company</strong><small>Deliver cargo, complete missions and unlock assets.</small></span></div></div><button id="overlayPrimary" class="primary">ENTER TERMINAL</button><button id="overlaySecondary" class="subtle" hidden>CANCEL</button></div></div>
+</body>
+</html>
